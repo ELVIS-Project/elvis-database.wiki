@@ -1,7 +1,7 @@
-## `Dev` Environment
+## `dev` Environment
 
 Information forthcoming.
 
-## `Prod` Environment
+## `prod` Environment
 
 Information forthcoming.
