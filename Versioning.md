@@ -1,1 +1,1 @@
-Our versioning is inspired by [Semantic Versioning 2.0.0](http://semver.org/).  Releases should be tagged `vA.B.C` where `A` is the `MAJOR` release number, `B` is the `MINOR` release number, and `C` is the `PATCH` number.
+Our versioning is inspired by [Semantic Versioning 2.0.0](http://semver.org/).  Releases should be tagged `vA.B.C` where `A` is the major release number, `B` is the minor release number, and `C` is the patch number.
