@@ -1,19 +1,19 @@
 #February 2016 Update
 
-I think things are at a point where it makes sense to deploy this huge patch and start collecting new bugs. A lot of underlying systems have been improved,and some frontend stuff has gotten a lot better as well.
+In February 2016 we deployed a major update to the ELVIS Database.  This update included many improvements on the front-end and the back-end.
 
-The overarching goal of the work in this branch is to make the ElvisDatabase an easier project to develop and support in the future. To this end, most of the changes involved collecting the threads of various implementations into single classes and standardizing their behavior. In some cases, features were entirely re-written, as it didn't make sense to update a cruddy implementations for these new APIs.
+The overarching goal of this release was to make the ELVIS Database an easier project to develop and support in the future. To this end, many of the changes involved refactoring existing code and standardizing class behaviour. In some cases, entire features were rebuilt at a higher standard of quality.
 
 #Improvements
 
 * **Standardized Serializers.** All serializers have been re-written and made interdependent. In the past, each object serializer would define additional serializers for the nested objects it needed to serialize. This was redundant and difficult to maintain. This has been completely removed, and the entire site now runs on a single set of serializers which depend on common atomic (or minimal) serializers for their nested objects, e.g., if a Composer and Collection both contain a Piece, then both the `ComposerSerializer` and `CollectionSerializer` will use the same `PieceMinSerializer` to serialize the piece.
 
-* **Caching all Serialization Results.** Thanks to the standardization, it is possible to cache the results of serialization in a large LRU redis cache. This speeds up the site tremendously, as a redis cache hit is some 10x faster than retrieving and serializing the object from the DB. Also, since the serializers are hierarchical, the `FullPieceSerializer` can check the cache for the serialization results of its composer, movements, and attachments, etc. Since so many objects on the site are essentially collections of other objects, this offers enormous speedup.
+* **Caching all Serialization Results.** Thanks to the standardization, it is possible to cache the results of serialization in a large LRU Redis cache. This speeds up the site tremendously, as a Redis cache hit is some 10x faster than retrieving and serializing the object from the DB. Also, since the serializers are hierarchical, the `FullPieceSerializer` can check the cache for the serialization results of its composer, movements, and attachments, etc. Since so many objects on the site are essentially collections of other objects, this offers enormous speedup.
 
-* **Standardized Views.** Nearly all views have been standardized by subclassing the new ElvisDetailView and ElvisListCreateView classes in views/common.py. The obvious advantage of this is that it is now much easier to apply common view behavior and privacy policies. Some have already been implemented, including:
+* **Standardized Views.** Nearly all views have been standardized by subclassing the new ElvisDetailView and ElvisListCreateView classes in views/common.py. The obvious advantage of this is that it is now much easier to apply common view behaviour and privacy policies. Some have already been implemented, including:
 
     * **Object permissions.** On detail views, the permissions of the `request.user` in regards to the requested object will be checked and synthesized into can_edit and can_view keys (Django does not have a default implementation for object-level permissions).
-    * **Default HTTP verb behavior.** HTTP verb usage has been improved site-wide, and the default permission checks are implemented in these views. PATCH and DELETE are now used for their intended behavior (instead of hiding everything in POST requests).
+    * **Default HTTP verb behaviour.** HTTP verb usage has been improved site-wide, and the default permission checks are implemented in these views. PATCH and DELETE are now used for their intended behaviour (instead of hiding everything in POST requests).
     * **List filtering and sorting.** Some keys have already been implemented for filtering and sorting the list view query-sets. In the future, list templates can implement buttons to make these features obvious.
 
 * **Standardized Common Templates.** Most pages on the site have had their templates standardized. A number of new base templates have been created, as well as some new snippets that can be imported. For instance, all detail pages now extend a base_detail.html template. This will make it much easier to update and improve all detail/list templates at once in the future.
