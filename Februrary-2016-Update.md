@@ -1,5 +1,3 @@
-#February 2016 Update
-
 In February 2016 we deployed a major update to the ELVIS Database.  This update included many improvements on the front-end and the back-end.
 
 The overarching goal of this release was to make the ELVIS Database an easier project to develop and support in the future. To this end, many of the changes involved refactoring existing code and standardizing class behaviour. In some cases, entire features were rebuilt at a higher standard of quality.
