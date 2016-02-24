@@ -1,1 +1,1 @@
-Welcome to the elvis-database wiki!
+Welcome to the ELVIS Database wiki!
