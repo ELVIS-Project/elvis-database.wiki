@@ -1,4 +1,4 @@
-#Winter Update
+#February 2016 Update
 
 I think things are at a point where it makes sense to deploy this huge patch and start collecting new bugs. A lot of underlying systems have been improved,and some frontend stuff has gotten a lot better as well.
 
