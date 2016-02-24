@@ -18,7 +18,7 @@ The overarching goal of this release was to make the ELVIS Database an easier pr
 
 * **Reworked Download Cart Backend.** The user's cart is now stored in cached session data, rather than as a table in the database. This technique makes adding, removing and checking items in the cart much faster.  The cart is simply a cached dictionary of UUIDs. The cart is dumped to the database when the user logs out, and read into the session when the user logs in.
 
-* **Other General Download Improvements.**
+* **Other General Download Improvements:**
     * **No more file selector page.** The page where the objects in the cart where deconstructed into a table of attachments, with check-boxes to select files, has been removed. In it's place is a pop-up "modal" window.  When the modal pops-up, the user can select the types of files to download and the desired directory structure of the `zip` archive.
     * **No more download-progress bar page.** The progress bar is included in the modal mentioned above. All download activity happens on the cart page now.
     * **Directories in zip files.** All files produced for user download now have hierarchical directories rooted at composers, and have included metadata for each object. This structure makes it much easier to figure out which file is associated with which object.
