@@ -15,6 +15,11 @@ ELVIS Database has a series of key functions, such as:
 To understand how ELVIS Database implemented these functions and modified them can be overwhelming, especially for someone who is relatively new to the Web development. Therefore, this page is written as a detailed tutorial to understand ELVIS Database's infrastructure for future maintenance and development. 
 
 # Tutorial
-This tutorial contains two parts: The first part introduces the basic mechanism of a website, and a simple [blog website](http://132.206.14.123:8000/) will be introduced as an example, where each component and the interaction among the components will be explained in detail. After understanding the basics, the second part will introduce ELVIS Database as a whole, and explain how the advanced functions (e.g., serving a huge number of media files, search and personalised cart, etc) work.
+This tutorial contains two parts: The first part introduces the basic mechanism of a website, and a simple [blog website](http://132.206.14.123:8000/) will be introduced as an example, where each component and the interaction among the components will be explained in detail. After understanding the basics, the second part will introduce ELVIS Database as a whole, and explain how the advanced functions (e.g., serving a huge number of media files, search and personalized cart, etc) work.
+
+## Part I: Basics
+Since Part I will use the blog website as the example, the complete documentation of understanding the blog website as the basics of ELVIS Database is [here](https://github.com/juyaolongpaul/blog_website_to_understand_Django).
+
+## Part II: Advanced
 
 
